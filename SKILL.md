@@ -20,7 +20,13 @@ never leaves the generated package.
 | 5. Verify | Generated package + the corpus | Verdict table per asset + a constructed-defect test | Generated verdicts must match expectations; defects must be caught |
 
 Scripts: `scripts/extract_fingerprint.py`, `scripts/derive_whitelist.py`,
-`scripts/forge_skill.py`. Method detail: [references/method.md](references/method.md).
+`scripts/forge_skill.py`. Companion tools bundled into forged packages (`assets/tools/`):
+`apply_text_edits.py` (lock-protected in-place text editor), `extract_pdf_layout.py`
+(vector PDF region/asset extractor), and `rules_query.py` (phase-sliced reference loader).
+Method detail: [references/method.md](references/method.md).
+Visual collaboration & blind QA protocols shipped into forged packages:
+[references/inline-canvas-protocol.md](references/inline-canvas-protocol.md) and
+[references/cold-start-qa.md](references/cold-start-qa.md).
 Generated-package template: [templates/generated-skill.md](templates/generated-skill.md).
 Worked example (fictional company, fully reproducible): [examples/meridian-ppt/regression.md](examples/meridian-ppt/regression.md).
 

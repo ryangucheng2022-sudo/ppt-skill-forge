@@ -31,12 +31,18 @@ Design principles:
 
 - `SKILL.md` — the method: five stages, six trust rules, honest boundaries.
 - `references/method.md` — the five stages in detail.
+- `references/inline-canvas-protocol.md` — 16:9 inline vector canvas collaboration protocol (`viewBox="0 0 1600 900"` single-slide & pager shells), shipped into every forged skill.
+- `references/cold-start-qa.md` — zero-history blind visual QA protocol using SHA-256 contact-sheet manifests, shipped into every forged skill.
 - `scripts/extract_fingerprint.py` — style fingerprint from observed usage: font sizes, fonts, fills, text colors, corner-furniture clusters; theme recorded for contrast.
 - `scripts/derive_whitelist.py` — three-layer whitelist derivation plus the human decision list.
-- `scripts/forge_skill.py` — assembles the company skill package.
-- `scripts/check_consistency.py` — derivation determinism, forge smoke test, checker-logic integrity, corpus reproducibility.
+- `scripts/forge_skill.py` — assembles the full company skill package (checkers, tools, references, assets).
+- `scripts/check_consistency.py` — derivation determinism, forge smoke test, checker-logic integrity, v0.2.0 tool round-trip & corpus reproducibility.
 - `templates/generated-skill.md` — the generated package's SKILL.md template.
 - `assets/checkers/` — the generic geometry/content checkers copied into generated packages (logic unchanged; all specificity in the config).
+- `assets/tools/` — generic full-lifecycle PPT tools bundled into generated packages:
+  - `apply_text_edits.py` — lossless run-level in-place text editor with SHA-256 + physical `layout.lock.json` verification (fail-closed on drift);
+  - `extract_pdf_layout.py` — vector PDF shape/font/color/image layout extractor (`fitz` / `pdfplumber` / `pypdf`);
+  - `rules_query.py` — phase-sliced & keyword Markdown rule loader (`--phase plan|design|build|edit|rebuild|qa`).
 - `examples/meridian-ppt/` — the fictional, reproducible worked example.
 - `ci/` — a ready-to-enable CI kit.
 
@@ -83,7 +89,7 @@ The forge builds the *checking* layer completely; the generated skill's *generat
 
 ## Version
 
-Current release: **v0.1.0** (2026-11-05) — see [CHANGELOG.md](CHANGELOG.md).
+Current release: **v0.2.0** (2026-12-18) — see [CHANGELOG.md](CHANGELOG.md).
 
 ## License
 

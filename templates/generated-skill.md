@@ -12,6 +12,25 @@
 - Corner furniture: {{CORNER}}
 - Full fingerprint: `references/style-fingerprint.md`
 
+## Phase-sliced rule loading & design collaboration
+
+- **Query rules by phase**: `python3 scripts/rules_query.py --phase <plan|design|build|edit|rebuild|qa>` — loads only the relevant sections from `references/*.md` without bloating context.
+- **16:9 inline vector canvas design**: Follow [references/inline-canvas-protocol.md](references/inline-canvas-protocol.md) to iterate on full `1600×900` vector mockups in chat before generating `.pptx`.
+
+## Editing & PDF layout extraction
+
+- **Lock-protected in-place text edits**:
+  ```bash
+  python3 scripts/apply_text_edits.py extract deck.pptx -o slots.json --lock layout.lock.json
+  python3 scripts/apply_text_edits.py apply deck.pptx --edits edits.json -o deck_edited.pptx --lock layout.lock.json
+  ```
+  Preserves fonts, alignment, slide order, and shape geometry (fails closed on geometric drift).
+- **Vector PDF layout rebuild**:
+  ```bash
+  python3 scripts/extract_pdf_layout.py reference.pdf -o rebuild_work/
+  ```
+  Extracts shapes, fonts, hex colors, and embedded images into `pdf_inventory.json` and `reconstruction_inventory.md`.
+
 ## Delivery gates
 
 1. **Geometry + fonts**: `python3 scripts/check_geometry.py <file.pptx>` —
@@ -21,7 +40,8 @@
 2. **Content advisory**: `python3 scripts/check_content.py <file.pptx>` —
    per-page density and layout-diversity signals. Advisory only; it never
    replaces editorial judgment.
-3. **Package validity**: the file must open in PowerPoint/WPS and contain
+3. **Cold-start visual blind QA**: Follow [references/cold-start-qa.md](references/cold-start-qa.md) for high-stakes decks using a zero-history read-only reviewer.
+4. **Package validity**: the file must open in PowerPoint/WPS and contain
    zero leftover placeholders.
 
 ## Rules inherited from the forge method

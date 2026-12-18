@@ -77,7 +77,7 @@ def main():
     open(os.path.join(a.out, 'SKILL.md'), 'w', encoding='utf-8').write(skill)
     written.append('SKILL.md')
 
-    # whitelist + checkers
+    # whitelist + checkers + companion tools
     shutil.copy(a.whitelist, os.path.join(a.out, 'scripts', 'font_sizes.json'))
     written.append('scripts/font_sizes.json')
     for name in ('check_geometry.py', 'check_content.py'):
@@ -88,6 +88,11 @@ def main():
         src = src.replace('Enterprise PPT 内容维度机检', f'{a.company} PPT 内容维度机检')
         open(os.path.join(a.out, 'scripts', name), 'w', encoding='utf-8').write(src)
         written.append(f'scripts/{name}')
+    for tool in ('apply_text_edits.py', 'extract_pdf_layout.py', 'rules_query.py'):
+        tool_src = os.path.join(ROOT, 'assets', 'tools', tool)
+        if os.path.isfile(tool_src):
+            shutil.copy(tool_src, os.path.join(a.out, 'scripts', tool))
+            written.append(f'scripts/{tool}')
 
     # references
     open(os.path.join(a.out, 'references', 'style-fingerprint.md'), 'w', encoding='utf-8').write(
@@ -96,6 +101,11 @@ def main():
     if a.decisions and os.path.isfile(a.decisions):
         shutil.copy(a.decisions, os.path.join(a.out, 'references', 'derivation-decisions.md'))
         written.append('references/derivation-decisions.md')
+    for ref_name in ('cold-start-qa.md', 'inline-canvas-protocol.md'):
+        ref_src = os.path.join(ROOT, 'references', ref_name)
+        if os.path.isfile(ref_src):
+            shutil.copy(ref_src, os.path.join(a.out, 'references', ref_name))
+            written.append(f'references/{ref_name}')
 
     # assets
     if a.assets_dir:

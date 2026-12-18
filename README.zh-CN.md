@@ -31,12 +31,18 @@
 
 - `SKILL.md`——方法本体：五阶段、六条可信规则、能力边界。
 - `references/method.md`——五阶段的详细说明。
+- `references/inline-canvas-protocol.md`——聊天内 16:9 矢量页面（`viewBox="0 0 1600 900"`）直显与翻页迭代协议，随生成技能包一并交付。
+- `references/cold-start-qa.md`——基于 SHA-256 指纹清单与零上下文子 Agent 的独立视觉盲审规程，随生成技能包一并交付。
 - `scripts/extract_fingerprint.py`——从实际使用提取风格指纹：字号、字体、填充色、文字颜色、角标位置聚类；主题仅作对照。
 - `scripts/derive_whitelist.py`——三层规则推导白名单，并生成人工决策单。
-- `scripts/forge_skill.py`——组装企业专属技能包。
-- `scripts/check_consistency.py`——推导确定性、生成冒烟、检查逻辑完整性、示例语料可复现性。
+- `scripts/forge_skill.py`——组装完整企业专属技能包（含检查器、编辑/拆解/切片工具与协同规程）。
+- `scripts/check_consistency.py`——推导确定性、生成冒烟、检查逻辑完整性、v0.2.0 锁版改字闭环与示例语料可复现性。
 - `templates/generated-skill.md`——生成包的 SKILL.md 模板。
 - `assets/checkers/`——复制进生成包的通用几何/内容检查器（逻辑不变，专属性只在配置里）。
+- `assets/tools/`——随生成技能包一并交付的全生命周期通用工程模块：
+  - `apply_text_edits.py`——带 `layout.lock.json` 物理几何锁与 SHA-256 校验的无损原位改字工具（几何漂移即 fail-closed）；
+  - `extract_pdf_layout.py`——矢量 PDF 版式、字体、色值与内嵌图片提取器（支持 `fitz` / `pdfplumber` / `pypdf`）；
+  - `rules_query.py`——按工作阶段（`plan/design/build/edit/rebuild/qa`）切片加载规范文档的查询器。
 - `examples/meridian-ppt/`——虚构公司完整示例，可复现。
 - `ci/`——备好的 CI 工具包，复制即可启用。
 
@@ -82,7 +88,7 @@ forge 完整建成的是**检查层**；生成技能的**生成层**起步只是
 
 ## 版本
 
-当前版本：**v0.1.0**（2026-11-05）——见 [CHANGELOG.md](CHANGELOG.md)。
+当前版本：**v0.2.0**（2026-12-18）——见 [CHANGELOG.md](CHANGELOG.md)。
 
 ## 许可证
 

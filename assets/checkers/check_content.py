@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """Enterprise PPT 内容维度机检（Python 版）。
 
-与 macOS 版 verify_bps_ppt_mac.mjs 的 --check-content 同口径移植：
+与 macOS 版 verify_ppt_mac.mjs 的 --check-content 同口径移植：
 从 slide XML 统计逐页内容指标（形状数、带文本形状数、正文字数、图片数、
 原生表格／图表有无、最大字号），按页型启发式剔除封面/目录/章节/收尾页后，
 对正文页套用阈值档案判定内容密度风险。
